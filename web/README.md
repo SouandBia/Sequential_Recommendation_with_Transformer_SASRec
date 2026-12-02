@@ -1,5 +1,7 @@
 # Stitch React Frontend (`web/`)
 
+The sections below record the starter plan. The submitted React interface shows the real catalog, all three ranked lists and the SASRec attention row. See the [verified walkthrough](../README.md#run-the-instructor-demo).
+
 Owner: **Student B**.
 
 ## Responsibilities

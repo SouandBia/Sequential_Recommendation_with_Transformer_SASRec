@@ -19,7 +19,7 @@
 ## 2. Generated Processed Artifacts
 
 Running the preprocessing pipeline produces:
-- `data/ml1m_processed.pkl` — Leave-One-Out splits (`train`, `val`, `test`), counts (`num_users`, `num_items`), metadata (`item2meta`), ID mappings, and `mapping_version`.
+- `data/ml1m_processed.pkl` — Leave-One-Out splits (`train`, `val`, `test`), counts (`num_users`, `num_items`), metadata (`item2meta`), and the ID mappings `raw2id` and `id2raw`.
 - `data/item2title.json` — Clean lookup table of internal item IDs (`1..N`) to movie titles, genres, and release years for `api/` and `web/`.
 
-See [`../CONTRACT.md`](../CONTRACT.md) for the exact schema, padding conventions (`0 = padding`, `1..N = valid items`), minimum user length (`>= 5`), and deterministic timestamp tie-breaking rules.
+Run `python -m src.dataset` from the project root. The [data guide in the main README](../README.md#data-and-chronological-split) describes the implemented schema, padding convention, minimum history length and timestamp tie-breaking rule.

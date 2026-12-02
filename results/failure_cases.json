@@ -1,0 +1,580 @@
+[
+  {
+    "case_id": 1,
+    "reason": "Short-history cold sequential context",
+    "user_id": 159,
+    "history_length": 19,
+    "bucket": "short (<20)",
+    "recent_5_watched": [
+      {
+        "item_id": 3178,
+        "title": "Erin Brockovich (2000)",
+        "genres": [
+          "Drama"
+        ]
+      },
+      {
+        "item_id": 3278,
+        "title": "Frequency (2000)",
+        "genres": [
+          "Drama",
+          "Thriller"
+        ]
+      },
+      {
+        "item_id": 3670,
+        "title": "Remember the Titans (2000)",
+        "genres": [
+          "Drama"
+        ]
+      },
+      {
+        "item_id": 3359,
+        "title": "Hamlet (2000)",
+        "genres": [
+          "Drama"
+        ]
+      },
+      {
+        "item_id": 2969,
+        "title": "Snow Falling on Cedars (1999)",
+        "genres": [
+          "Drama"
+        ]
+      }
+    ],
+    "ground_truth_target": {
+      "item_id": 3556,
+      "title": "What Lies Beneath (2000)",
+      "genres": [
+        "Thriller"
+      ]
+    },
+    "predictions_top5": {
+      "popular": [
+        {
+          "item_id": 1107,
+          "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+          "genres": [
+            "Action",
+            "Adventure",
+            "Drama",
+            "Sci-Fi",
+            "War"
+          ]
+        },
+        {
+          "item_id": 576,
+          "title": "Terminator 2: Judgment Day (1991)",
+          "genres": [
+            "Action",
+            "Sci-Fi",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 1849,
+          "title": "Saving Private Ryan (1998)",
+          "genres": [
+            "Action",
+            "Drama",
+            "War"
+          ]
+        },
+        {
+          "item_id": 1179,
+          "title": "Back to the Future (1985)",
+          "genres": [
+            "Comedy",
+            "Sci-Fi"
+          ]
+        },
+        {
+          "item_id": 2375,
+          "title": "Matrix, The (1999)",
+          "genres": [
+            "Action",
+            "Sci-Fi",
+            "Thriller"
+          ]
+        }
+      ],
+      "gru4rec": [
+        {
+          "item_id": 3384,
+          "title": "Mission: Impossible 2 (2000)",
+          "genres": [
+            "Action",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 3513,
+          "title": "Perfect Storm, The (2000)",
+          "genres": [
+            "Action",
+            "Adventure",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 3322,
+          "title": "U-571 (2000)",
+          "genres": [
+            "Action",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 3511,
+          "title": "Patriot, The (2000)",
+          "genres": [
+            "Action",
+            "Drama",
+            "War"
+          ]
+        },
+        {
+          "item_id": 3342,
+          "title": "Gladiator (2000)",
+          "genres": [
+            "Action",
+            "Drama"
+          ]
+        }
+      ],
+      "sasrec": [
+        {
+          "item_id": 3513,
+          "title": "Perfect Storm, The (2000)",
+          "genres": [
+            "Action",
+            "Adventure",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 3179,
+          "title": "Final Destination (2000)",
+          "genres": [
+            "Drama",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 3511,
+          "title": "Patriot, The (2000)",
+          "genres": [
+            "Action",
+            "Drama",
+            "War"
+          ]
+        },
+        {
+          "item_id": 3510,
+          "title": "Me, Myself and Irene (2000)",
+          "genres": [
+            "Comedy"
+          ]
+        },
+        {
+          "item_id": 3252,
+          "title": "Skulls, The (2000)",
+          "genres": [
+            "Thriller"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "case_id": 2,
+    "reason": "Abrupt genre shift at target step",
+    "user_id": 4,
+    "history_length": 197,
+    "bucket": "long (>100)",
+    "recent_5_watched": [
+      {
+        "item_id": 223,
+        "title": "Death and the Maiden (1994)",
+        "genres": [
+          "Drama",
+          "Thriller"
+        ]
+      },
+      {
+        "item_id": 1850,
+        "title": "Billy's Hollywood Screen Kiss (1997)",
+        "genres": [
+          "Comedy",
+          "Romance"
+        ]
+      },
+      {
+        "item_id": 1372,
+        "title": "Liar Liar (1997)",
+        "genres": [
+          "Comedy"
+        ]
+      },
+      {
+        "item_id": 2890,
+        "title": "Awakenings (1990)",
+        "genres": [
+          "Drama"
+        ]
+      },
+      {
+        "item_id": 1705,
+        "title": "Fear and Loathing in Las Vegas (1998)",
+        "genres": [
+          "Comedy",
+          "Drama"
+        ]
+      }
+    ],
+    "ground_truth_target": {
+      "item_id": 280,
+      "title": "Natural Born Killers (1994)",
+      "genres": [
+        "Action",
+        "Thriller"
+      ]
+    },
+    "predictions_top5": {
+      "popular": [
+        {
+          "item_id": 1107,
+          "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+          "genres": [
+            "Action",
+            "Adventure",
+            "Drama",
+            "Sci-Fi",
+            "War"
+          ]
+        },
+        {
+          "item_id": 254,
+          "title": "Star Wars: Episode IV - A New Hope (1977)",
+          "genres": [
+            "Action",
+            "Adventure",
+            "Fantasy",
+            "Sci-Fi"
+          ]
+        },
+        {
+          "item_id": 1121,
+          "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+          "genres": [
+            "Action",
+            "Adventure",
+            "Romance",
+            "Sci-Fi",
+            "War"
+          ]
+        },
+        {
+          "item_id": 467,
+          "title": "Jurassic Park (1993)",
+          "genres": [
+            "Action",
+            "Adventure",
+            "Sci-Fi"
+          ]
+        },
+        {
+          "item_id": 576,
+          "title": "Terminator 2: Judgment Day (1991)",
+          "genres": [
+            "Action",
+            "Sci-Fi",
+            "Thriller"
+          ]
+        }
+      ],
+      "gru4rec": [
+        {
+          "item_id": 441,
+          "title": "Firm, The (1993)",
+          "genres": [
+            "Drama",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 3029,
+          "title": "Scent of a Woman (1992)",
+          "genres": [
+            "Drama"
+          ]
+        },
+        {
+          "item_id": 781,
+          "title": "Ransom (1996)",
+          "genres": [
+            "Drama",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 1536,
+          "title": "Rainmaker, The (1997)",
+          "genres": [
+            "Drama"
+          ]
+        },
+        {
+          "item_id": 1180,
+          "title": "Fried Green Tomatoes (1991)",
+          "genres": [
+            "Drama"
+          ]
+        }
+      ],
+      "sasrec": [
+        {
+          "item_id": 757,
+          "title": "Phenomenon (1996)",
+          "genres": [
+            "Drama",
+            "Romance"
+          ]
+        },
+        {
+          "item_id": 3029,
+          "title": "Scent of a Woman (1992)",
+          "genres": [
+            "Drama"
+          ]
+        },
+        {
+          "item_id": 994,
+          "title": "Sleepers (1996)",
+          "genres": [
+            "Crime",
+            "Drama"
+          ]
+        },
+        {
+          "item_id": 1567,
+          "title": "Midnight in the Garden of Good and Evil (1997)",
+          "genres": [
+            "Comedy",
+            "Crime",
+            "Drama",
+            "Mystery"
+          ]
+        },
+        {
+          "item_id": 202,
+          "title": "Walk in the Clouds, A (1995)",
+          "genres": [
+            "Drama",
+            "Romance"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "case_id": 3,
+    "reason": "GRU4Rec/Popular hit while SASRec missed",
+    "user_id": 16,
+    "history_length": 210,
+    "bucket": "long (>100)",
+    "recent_5_watched": [
+      {
+        "item_id": 3455,
+        "title": "Night of the Creeps (1986)",
+        "genres": [
+          "Comedy",
+          "Horror",
+          "Sci-Fi"
+        ]
+      },
+      {
+        "item_id": 2339,
+        "title": "Escape from the Planet of the Apes (1971)",
+        "genres": [
+          "Action",
+          "Sci-Fi"
+        ]
+      },
+      {
+        "item_id": 159,
+        "title": "Devil in a Blue Dress (1995)",
+        "genres": [
+          "Crime",
+          "Film-Noir",
+          "Mystery",
+          "Thriller"
+        ]
+      },
+      {
+        "item_id": 1471,
+        "title": "Hoodlum (1997)",
+        "genres": [
+          "Crime",
+          "Drama",
+          "Film-Noir"
+        ]
+      },
+      {
+        "item_id": 1486,
+        "title": "L.A. Confidential (1997)",
+        "genres": [
+          "Crime",
+          "Film-Noir",
+          "Mystery",
+          "Thriller"
+        ]
+      }
+    ],
+    "ground_truth_target": {
+      "item_id": 678,
+      "title": "Mulholland Falls (1996)",
+      "genres": [
+        "Crime",
+        "Film-Noir",
+        "Thriller"
+      ]
+    },
+    "predictions_top5": {
+      "popular": [
+        {
+          "item_id": 1109,
+          "title": "Raiders of the Lost Ark (1981)",
+          "genres": [
+            "Action",
+            "Adventure"
+          ]
+        },
+        {
+          "item_id": 594,
+          "title": "Fargo (1996)",
+          "genres": [
+            "Crime",
+            "Drama",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 1108,
+          "title": "Princess Bride, The (1987)",
+          "genres": [
+            "Action",
+            "Adventure",
+            "Comedy",
+            "Romance"
+          ]
+        },
+        {
+          "item_id": 2427,
+          "title": "Star Wars: Episode I - The Phantom Menace (1999)",
+          "genres": [
+            "Action",
+            "Adventure",
+            "Fantasy",
+            "Sci-Fi"
+          ]
+        },
+        {
+          "item_id": 2786,
+          "title": "Being John Malkovich (1999)",
+          "genres": [
+            "Comedy"
+          ]
+        }
+      ],
+      "gru4rec": [
+        {
+          "item_id": 594,
+          "title": "Fargo (1996)",
+          "genres": [
+            "Crime",
+            "Drama",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 1018,
+          "title": "Reservoir Dogs (1992)",
+          "genres": [
+            "Crime",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 1247,
+          "title": "Cape Fear (1962)",
+          "genres": [
+            "Film-Noir",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 844,
+          "title": "Rear Window (1954)",
+          "genres": [
+            "Mystery",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 1161,
+          "title": "Chinatown (1974)",
+          "genres": [
+            "Film-Noir",
+            "Mystery",
+            "Thriller"
+          ]
+        }
+      ],
+      "sasrec": [
+        {
+          "item_id": 594,
+          "title": "Fargo (1996)",
+          "genres": [
+            "Crime",
+            "Drama",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 3204,
+          "title": "Double Indemnity (1944)",
+          "genres": [
+            "Crime",
+            "Film-Noir"
+          ]
+        },
+        {
+          "item_id": 844,
+          "title": "Rear Window (1954)",
+          "genres": [
+            "Mystery",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 2006,
+          "title": "Strangers on a Train (1951)",
+          "genres": [
+            "Film-Noir",
+            "Thriller"
+          ]
+        },
+        {
+          "item_id": 1247,
+          "title": "Cape Fear (1962)",
+          "genres": [
+            "Film-Noir",
+            "Thriller"
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,5 +1,7 @@
 # `src/` Architecture — One Responsibility Per File
 
+This is the original architecture proposal. The submitted project uses `dataset.py`, `train.py`, and `error_analysis.py` as its runnable modules. The [implemented file map](../README.md#where-to-read-the-code) lists their responsibilities.
+
 All Python code under `src/` follows the **One Responsibility Per File** rule:
 
 - Every module performs **one job**, named in `verb_noun.py` format.

@@ -1,5 +1,7 @@
 # FastAPI Backend (`api/`)
 
+The sections below record the starter plan. The implemented service loads training counts and the two saved checkpoints. See the verified [demo and health checks](../README.md#run-the-instructor-demo) for the submitted version.
+
 Owner: **Student B** (with model loader hooks aligned with **Student A**'s checkpoints).
 
 ## Responsibilities

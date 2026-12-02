@@ -2,8 +2,9 @@
 data/ml-1m/*
 !data/ml-1m/.gitkeep
 data/*.zip
-data/*.dat
-data/*.pkl
+/ml-1m/
+*.dat
+*.pkl
 data/item2title.json
 
 # Model checkpoints (uncomment force-add or track final *_best.pt explicitly if needed)

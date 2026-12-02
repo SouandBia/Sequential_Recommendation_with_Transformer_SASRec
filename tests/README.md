@@ -1,5 +1,7 @@
 # Test Suite (`tests/`)
 
+The list below records the planned checks. The submitted suite has ten unit tests in `test_metrics.py` and `test_sasrec_mask.py`. The [README](../README.md#reproduce-the-recorded-experiment) describes the separate live browser verification and the training rerun.
+
 Run all tests from the repository root:
 
 ```powershell
