@@ -4,6 +4,138 @@
 
 [GitHub repository](https://github.com/SouandBia/Sequential_Recommendation_with_Transformer_SASRec) · [Source ZIP with demo checkpoints](https://github.com/SouandBia/Sequential_Recommendation_with_Transformer_SASRec/blob/main/submission/Team39_Project8_Source.zip) · [Project report (PDF)](report/Team39_Project8_Report.pdf) · [Editable report](report/Team39_Project8_Report.docx) · [Five-slide presentation](report/Team39_Project8_Presentation.pptx) · [Team contributions](OWNERSHIP.md)
 
+## Project workflow
+
+The project has an offline experiment workflow and an online demo workflow. Start with [Setup](#setup), then follow the stages below. All Python commands run from the repository root.
+
+### Training and evaluation
+
+```mermaid
+flowchart TD
+    A["MovieLens ratings.dat + movies.dat"] --> B["src/dataset.py: sort events, map IDs, split histories"]
+    B --> C["data/ml1m_processed.pkl"]
+    B --> D["data/item2title.json: movie catalog"]
+    C --> E["src/train.py: fit Most-Popular"]
+    C --> F["src/train.py: train GRU4Rec or SASRec"]
+    F --> G["src/metrics.py: validate after each epoch"]
+    G --> H["Save best validation NDCG@10 checkpoint"]
+    H --> I["Reload selected weights and evaluate test split"]
+    E --> J["results/: aggregate validation and test metrics"]
+    I --> J
+    C --> K["src/error_analysis.py: rescore test users"]
+    H --> K
+    K --> L["History-length metrics + selected failure cases"]
+```
+
+| Stage | Command or entry point | What happens and what it produces |
+| --- | --- | --- |
+| 1. Prepare raw data | Download and extract MovieLens-1M as described in [Data and chronological split](#data-and-chronological-split) | Put `ratings.dat` and `movies.dat` in `data/ml-1m/`. |
+| 2. Preprocess | `python -m src.dataset` | Sort each user's interactions, map movie IDs, reserve `0` for padding, and create chronological train/validation/test splits. Save `data/ml1m_processed.pkl` and `data/item2title.json`. |
+| 3. Fit the frequency baseline | `python -m src.train --model popular` | Count training interactions, evaluate validation and test rankings, and update the `popular` row in both result CSVs. No checkpoint is needed. |
+| 4. Train GRU4Rec | `python -m src.train --model gru4rec` | Learn shifted next-item pairs, select weights using validation NDCG@10, then evaluate the test split. Save `checkpoints/gru4rec_best.pt` and update both result CSVs. |
+| 5. Train SASRec | `python -m src.train --model sasrec` | Follow the same selection and evaluation procedure using causal self-attention. Save `checkpoints/sasrec_best.pt` and update `results/final_results.csv`. |
+| 6. Analyze errors | `python -m src.error_analysis` | Load the processed data and available checkpoints, group test users by history length, and write `results/error_analysis_buckets.csv` and `results/failure_cases.json`. Missing neural checkpoints are skipped. |
+| 7. Inspect outputs | Open `results/` | Compare HR@10, NDCG@10, selected epochs, runtime and memory; inspect the exported failure examples. |
+
+`src/metrics.py` supplies the shared evaluation rules: score the full catalog, mask padding and previously seen movies, keep the held-out target eligible, then compute HR@10 and NDCG@10. Validation chooses the neural checkpoint; the test split is evaluated after that selection. Error analysis is a separate rescore of the saved models.
+
+Runtime paths and defaults come from [src/config.py](src/config.py). Training flags such as `--epochs`, `--batch_size`, `--max_len` and `--device` override the corresponding training defaults; use `python -m src.train --help` to list them. `configs/default.json` records the original design settings and is not loaded by the current Python entry points.
+
+### Live recommendation demo
+
+```mermaid
+flowchart TD
+    A["Start FastAPI: api/main.py"] --> B["Load catalog and neural checkpoints; fit popularity from train data"]
+    B --> C["React dashboard checks GET /api/health"]
+    C --> D["Search movies: GET /api/movies"]
+    D --> E["Build an ordered movie history"]
+    E --> F["POST /api/recommend with history_ids and top_k"]
+    F --> G["Score with SASRec, GRU4Rec and Most-Popular"]
+    G --> H["Exclude padding and seen movies; select top K"]
+    H --> I["Return titles, scores, latency and SASRec attention"]
+    I --> J["Display three recommendation lists"]
+```
+
+Follow [Run the instructor demo](#run-the-instructor-demo) to start the API and Vite in separate terminals. During development, `web/vite.config.js` forwards `/api` requests to `http://127.0.0.1:8000`.
+
+The UI sends **internal item IDs in history order**, oldest to newest. Neural inference uses the most recent events up to the checkpoint's sequence limit and right-pads shorter inputs. The API excludes movies from the full submitted history when ranking. Unlike offline evaluation, a demo request has no held-out target to restore or score, so it returns recommendations rather than HR/NDCG metrics.
+
+Resources are loaded once at API startup. Missing catalog data triggers a sample catalog; missing models trigger labeled mock recommendations for those models. Check `/api/health` to confirm live resources, and restart the API after creating or replacing artifacts.
+
+## Folder structure
+
+The tree shows the implemented layout and the main runtime artifacts. Raw data, processed data and neural checkpoints are ignored by Git and may be absent in a fresh checkout. Environment folders, caches, `node_modules/` and build outputs are omitted.
+
+```text
+Sequential_Recommendation_with_Transformer_SASRec/
+|-- README.md                         # Setup, workflow, results and demo guide
+|-- requirements.txt                  # Python dependencies
+|-- pyproject.toml                    # Project metadata and pytest settings
+|-- .gitignore                        # Data, checkpoint and build exclusions
+|-- CONTRACT.md                       # Original technical contract
+|-- OWNERSHIP.md                      # Team responsibilities
+|-- Team39_Project8_SASRec_Execution_Plan_Tieng_Viet.docx
+|-- configs/
+|   `-- default.json                  # Design reference; not runtime config
+|-- data/
+|   |-- README.md                     # Data directory notes
+|   |-- ml-1m/
+|   |   |-- ratings.dat               # Downloaded rating interactions
+|   |   `-- movies.dat                # Downloaded movie metadata
+|   |-- ml1m_processed.pkl            # Generated splits, mappings and metadata
+|   `-- item2title.json               # Generated catalog for the API
+|-- src/
+|   |-- __init__.py                   # Python package marker
+|   |-- config.py                     # Runtime paths and default hyperparameters
+|   |-- dataset.py                    # Preprocessing and chronological splitting
+|   |-- popularity.py                 # Training-frequency baseline
+|   |-- gru4rec.py                    # Recurrent next-item model
+|   |-- sasrec.py                     # Causal self-attention next-item model
+|   |-- train.py                      # Training, validation, selection and test run
+|   |-- metrics.py                    # Ranking masks, HR@K and NDCG@K
+|   |-- error_analysis.py             # History-length groups and failure examples
+|   `-- README.md                     # Original architecture proposal
+|-- checkpoints/
+|   |-- gru4rec_best.pt               # Generated or restored neural weights/config
+|   `-- sasrec_best.pt                # Generated or restored neural weights/config
+|-- results/
+|   |-- baselines.csv                 # Most-Popular and GRU4Rec measurements
+|   |-- final_results.csv             # All three models' measurements
+|   |-- error_analysis_buckets.csv    # Metrics grouped by history length
+|   `-- failure_cases.json            # Selected test misses with movie metadata
+|-- api/
+|   |-- __init__.py                   # Python package marker
+|   |-- main.py                       # Resource loading, search and recommendations
+|   |-- schemas.py                    # Pydantic request/response definitions
+|   `-- README.md                     # API notes
+|-- web/
+|   |-- package.json                  # React/Vite dependencies and npm scripts
+|   |-- package-lock.json            # Frontend dependency lockfile
+|   |-- vite.config.js               # Development server and API proxy
+|   |-- index.html                   # Browser entry page
+|   |-- README.md                    # Frontend notes
+|   `-- src/
+|       |-- main.jsx                 # Mount the React application
+|       |-- App.jsx                  # Search, history state and API requests
+|       |-- styles.css               # Dashboard styling
+|       `-- components/
+|           |-- WatchHistoryPanel.jsx    # History controls and attention display
+|           `-- ModelComparisonGrid.jsx  # Three models' ranked recommendations
+|-- tests/
+|   |-- test_metrics.py              # Splits, ranking metrics and seen-item masking
+|   |-- test_sasrec_mask.py           # Causality, padding and neural model checks
+|   `-- README.md                    # Test notes
+|-- report/
+|   |-- outline.md                   # Report outline
+|   |-- Team39_Project8_Report.docx   # Editable report
+|   |-- Team39_Project8_Report.pdf    # Submitted report
+|   `-- Team39_Project8_Presentation.pptx
+`-- submission/
+    `-- Team39_Project8_Source.zip    # Packaged source with demo checkpoints
+```
+
+For a first code walkthrough, read `src/config.py` → `src/dataset.py` → `src/metrics.py` → the three model files → `src/train.py` → `src/error_analysis.py`. Then follow `api/schemas.py` → `api/main.py` → `web/src/App.jsx` to trace the demo from request to screen. The `src/README.md` proposal describes a planned modular layout; the tree above reflects the current implementation.
+
 ## Setup
 
 Run commands from the project root, the folder containing `requirements.txt`. Use Python 3.12 and Node.js 18+ for the React dashboard. The verified Windows environment used Python 3.12.10, PyTorch 2.5.1+cu121, Node.js 24.15.0 and npm 11.12.1.
